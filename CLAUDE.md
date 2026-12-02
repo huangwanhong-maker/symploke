@@ -10,6 +10,7 @@ symploke (συμπλοκή, the interweaving) is linked data:
 
 - the terms of RDF, their well-formedness and the values of their literals;
 - documents: N-Triples, N-Quads, Turtle, TriG and JSON-LD, read and written;
+- JSON documents addressed and changed: JSON Pointer and JSON Patch (RFC 6901, RFC 6902), with the difference of two documents (decision 0005);
 - a store indexed every way, edited by changes that undo;
 - queries in SPARQL's core; later updates;
 - entailment by RDFS and a declared part of OWL 2 RL, with derivations;
@@ -81,4 +82,4 @@ C++20, header-only targets `symploke::<module>`; CMake 3.20 or later; checks on 
 
 ## 8. Current State
 
-As of 2026-11-15, eight modules are written and checked ([decision 0003](development/decisions/0003-the-first-modules.md), [decision 0004](development/decisions/0004-json-ld.md): JSON-LD; 108 checks). The repository is published at `https://github.com/huangwanhong-maker/symploke`.
+As of 2026-11-15, eight modules are written and checked ([decision 0003](development/decisions/0003-the-first-modules.md), [decision 0004](development/decisions/0004-json-ld.md): JSON-LD; 108 checks). On 2026-12-02 JSON Pointer and JSON Patch were added beside the JSON reader ([decision 0005](development/decisions/0005-json-pointer-and-json-patch.md); 142 checks). The repository is published at `https://github.com/huangwanhong-maker/symploke`.

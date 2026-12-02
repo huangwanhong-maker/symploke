@@ -67,3 +67,8 @@ symploke_module(entailment LIBRARIES symploke::store CHECK_LIBRARIES symploke::s
 symploke_module(shapes LIBRARIES symploke::query CHECK_LIBRARIES symploke::syntax)
 symploke_module(canonical LIBRARIES symploke::terms morphe::combinatorics apodeixis::kernel CHECK_LIBRARIES symploke::syntax)
 symploke_module(jsonld LIBRARIES symploke::syntax CHECK_LIBRARIES symploke::canonical)
+
+# JSON Pointer and JSON Patch (decision 0005): a second check of the module jsonld.
+if(SYMPLOKE_CHECKS)
+  calx_add_check(check_symploke_patch SOURCES jsonld/tests/check_patch.cpp LIBRARIES symploke::jsonld calx::random)
+endif()

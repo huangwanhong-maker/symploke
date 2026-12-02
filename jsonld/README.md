@@ -25,6 +25,11 @@ Remote contexts are never fetched, since the library does no I/O. A caller gives
   - `from_rdf(quads)`: the expanded form of a dataset (API §8.4), with well-formed lists as `@list`;
   - `write(quads, prefixes)`: a document compacted against a context of prefixes;
   - `Error`: the API's error code (§9.4.2), the line and column, and the IRI of a missing context.
+- `patch.hpp` ([decision 0005](../development/decisions/0005-json-pointer-and-json-patch.md)), on the values of `json.hpp`:
+  - `at(document, pointer)`, `pointer_tokens`, `pointer_of`: JSON Pointer (RFC 6901);
+  - `patch(document, operations)`: JSON Patch (RFC 6902), applied whole or not at all, with the operation that failed and why;
+  - `patched_members(operations)`: the members of the root a patch changes;
+  - `diff(a, b, guarded)`: a patch that turns `a` into `b`; guarded, it tests each value it removes or replaces, so that it applies only to a document that still holds what the difference was taken from.
 
 ## 3. Checks
 
@@ -37,6 +42,12 @@ Remote contexts are never fetched, since the library does no I/O. A caller gives
 - Every document written back and read again into the same statements.
 
 The fixtures are made by `tests/make_fixtures.py`, which runs pyld.
+
+`check_symploke_patch` (34 checks):
+- The eleven pointers of RFC 6901 §5, and the order of its two substitutions.
+- The sixteen examples of RFC 6902 Appendix A, the refusals among them.
+- A patch applied whole or not at all; indexes, missing members and unknown operations refused.
+- On 400 random pairs of documents, `diff` turns the first into the second, guarded or not, and the guarded difference is refused on a document that does not hold what it was taken from.
 
 ## 4. Limits
 
